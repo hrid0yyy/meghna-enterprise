@@ -1,14 +1,14 @@
 'use client'
 
 import { useState } from 'react'
-import Nav from './Nav.jsx'
-import Hero from './Hero.jsx'
-import Services from './Services.jsx'
-import Work from './Work.jsx'
-import Statement from './Statement.jsx'
-import Visit from './Visit.jsx'
-import Closing from './Closing.jsx'
-import PhoneBar from './PhoneBar.jsx'
+import Nav from './Nav'
+import Hero from './Hero'
+import Services from './Services'
+import Work from './Work'
+import Statement from './Statement'
+import Visit from './Visit'
+import Closing from './Closing'
+import PhoneBar from './PhoneBar'
 
 export default function Home() {
   const [need, setNeed] = useState('')

@@ -1,7 +1,11 @@
-import { groups } from './content.js'
-import { Arrow } from './Icons.jsx'
+import { groups } from './content'
+import { Arrow } from './Icons'
 
-export default function Services({ onPick }) {
+interface ServicesProps {
+  onPick: (name: string) => void
+}
+
+export default function Services({ onPick }: ServicesProps) {
   return (
     <section className="section" id="services">
       <div className="wrap">

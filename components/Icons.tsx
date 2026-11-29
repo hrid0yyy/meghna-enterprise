@@ -1,4 +1,8 @@
-export function Arrow({ className = 'btn__arrow' }) {
+interface ArrowProps {
+  className?: string
+}
+
+export function Arrow({ className = 'btn__arrow' }: ArrowProps) {
   return (
     <svg
       className={className}

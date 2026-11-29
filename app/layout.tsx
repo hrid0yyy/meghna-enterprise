@@ -1,3 +1,5 @@
+import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
 import { Anek_Bangla, Instrument_Sans } from 'next/font/google'
 import './globals.css'
 
@@ -15,7 +17,7 @@ const anek = Anek_Bangla({
   display: 'swap',
 })
 
-export const metadata = {
+export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: 'Meghna Enterprise: glass and aluminium works in Dhaka',
   description:
@@ -36,14 +38,18 @@ export const metadata = {
   },
 }
 
-export const viewport = {
+export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: '#f1f0ec',
 }
 
-export default function RootLayout({ children }) {
+interface RootLayoutProps {
+  children: ReactNode
+}
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="en"

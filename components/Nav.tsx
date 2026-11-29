@@ -1,14 +1,20 @@
-import { useEffect, useState } from 'react'
-import { business, nav } from './content.js'
-import { Arrow } from './Icons.jsx'
+'use client'
 
-export default function Nav({ solid = false }) {
+import { useEffect, useState } from 'react'
+import { business, nav } from './content'
+import { Arrow } from './Icons'
+
+interface NavProps {
+  solid?: boolean
+}
+
+export default function Nav({ solid = false }: NavProps) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
     }
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
@@ -90,4 +96,3 @@ export default function Nav({ solid = false }) {
     </>
   )
 }
-

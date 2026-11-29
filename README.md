@@ -3,8 +3,8 @@
 The website for Meghna Enterprise (মেঘনা এন্টারপ্রাইজ), glass and aluminium works at
 Ga-2/1, Shahjadpur, Gulshan, Dhaka 1212.
 
-Built with Next.js 15 (App Router) and React 19. One page: hero, what we make, the work,
-a statement, visit and quote, close and footer.
+Built with Next.js 15 (App Router), React 19 and TypeScript. One page: hero, what we make,
+the work, a statement, visit and quote, close and footer.
 
 ## Run it
 
@@ -13,6 +13,7 @@ npm install
 npm run dev       # http://localhost:3000
 npm run build     # production build
 npm start         # serve the production build
+npm run typecheck # tsc --noEmit
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` at deploy time (e.g. `https://meghnaenterprise.com`) so the
@@ -22,16 +23,16 @@ Open Graph image and canonical URLs resolve correctly.
 
 | Path | What |
 |---|---|
-| `app/layout.jsx` | Fonts, metadata, the two typefaces (Instrument Sans, Anek Bangla) |
-| `app/page.jsx` | The home page |
+| `app/layout.tsx` | Fonts, metadata, the two typefaces (Instrument Sans, Anek Bangla) |
+| `app/page.tsx` | The home page |
 | `app/globals.css` | The whole design system: colour, type scale, grid, sections, motion |
-| `app/icon.png` | Favicon |
-| `components/` | One file per section plus `content.js` (all copy and contact details) |
+| `app/icon.svg` | Favicon |
+| `components/` | One file per section plus `content.ts` (all copy and contact details) |
 | `public/img/` | Photographs, the share image, the cropped logo |
 | `public/logo.svg` | The logo redrawn as vector (waiting for sign-off) |
 | `app/logo-preview/` | Preview of the redrawn logo at every size (`/logo-preview`) |
 
-All copy and contact details live in `components/content.js`. Change a phone number, the
+All copy and contact details live in `components/content.ts`. Change a phone number, the
 address or a service line there and it updates everywhere.
 
 ## What is real and what is not
@@ -60,7 +61,7 @@ to `components/content.js` and the visit panel when the shop confirms.
 
 **The quote form has no backend yet.** It opens the visitor's email app with the request
 written out, addressed to the shop's Gmail. To use a form service (Formspree, Basin, a
-serverless route), post the fields in `components/Visit.jsx` instead of the `mailto:`.
+serverless route), post the fields in `components/Visit.tsx` instead of the `mailto:`.
 
 **The logo** is the vector file `public/logo.svg` (also `app/icon.svg` for the favicon),
 shown in the nav and on `/logo-preview` at every size. The cropped JPEG from the card stays

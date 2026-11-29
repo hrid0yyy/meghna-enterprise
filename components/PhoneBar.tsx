@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { Arrow } from './Icons.jsx'
+import { Arrow } from './Icons'
 
 export default function PhoneBar() {
   const [shown, setShown] = useState(false)

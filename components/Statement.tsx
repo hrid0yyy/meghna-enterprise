@@ -1,7 +1,14 @@
-import { useEffect, useRef } from 'react'
-import { business, statement } from './content.js'
+'use client'
 
-function tokenize(text) {
+import { useEffect, useRef } from 'react'
+import { business, statement } from './content'
+
+interface Token {
+  text: string
+  strong: boolean
+}
+
+function tokenize(text: string): Token[] {
   return text.split(' ').map((word) => {
     const strong = word.startsWith('*') && word.endsWith('*')
     return { text: strong ? word.slice(1, -1) : word, strong }
@@ -9,12 +16,12 @@ function tokenize(text) {
 }
 
 export default function Statement() {
-  const ref = useRef(null)
+  const ref = useRef<HTMLParagraphElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const words = Array.from(el.querySelectorAll('.w'))
+    const words = Array.from(el.querySelectorAll<HTMLElement>('.w'))
     if (!words.length) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')

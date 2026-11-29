@@ -1,22 +1,40 @@
+'use client'
+
 import { useRef, useState } from 'react'
-import { business, quoteOptions } from './content.js'
-import { Arrow } from './Icons.jsx'
+import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from 'react'
+import { business, quoteOptions } from './content'
+import { Arrow } from './Icons'
 
-export default function Visit({ need, setNeed }) {
-  const [values, setValues] = useState({ name: '', phone: '', message: '' })
-  const [errors, setErrors] = useState({})
+interface VisitProps {
+  need: string
+  setNeed: Dispatch<SetStateAction<string>>
+}
+
+interface FormValues {
+  name: string
+  phone: string
+  message: string
+}
+
+type FieldErrors = Partial<Record<keyof FormValues, string>>
+
+export default function Visit({ need, setNeed }: VisitProps) {
+  const [values, setValues] = useState<FormValues>({ name: '', phone: '', message: '' })
+  const [errors, setErrors] = useState<FieldErrors>({})
   const [status, setStatus] = useState('')
-  const nameRef = useRef(null)
-  const phoneRef = useRef(null)
+  const nameRef = useRef<HTMLInputElement>(null)
+  const phoneRef = useRef<HTMLInputElement>(null)
 
-  const set = (key) => (e) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }))
-    if (errors[key]) setErrors((errs) => ({ ...errs, [key]: '' }))
-  }
+  const set =
+    (key: keyof FormValues) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { value } = event.target
+      setValues((v) => ({ ...v, [key]: value }))
+      if (errors[key]) setErrors((errs) => ({ ...errs, [key]: '' }))
+    }
 
-  const onSubmit = (e) => {
-    e.preventDefault()
-    const next = {}
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const next: FieldErrors = {}
     if (!values.name.trim()) next.name = 'Write the name we should ask for.'
     if (!values.phone.trim()) next.phone = 'Write a number we can call.'
     else if (!/^[0-9+()\-\s]{6,}$/.test(values.phone.trim()))
@@ -150,7 +168,7 @@ export default function Visit({ need, setNeed }) {
                 <textarea
                   id="message"
                   name="message"
-                  rows="3"
+                  rows={3}
                   value={values.message}
                   onChange={set('message')}
                 />

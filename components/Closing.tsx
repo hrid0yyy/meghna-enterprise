@@ -1,5 +1,5 @@
-import { business, nav } from './content.js'
-import { Arrow } from './Icons.jsx'
+import { business, nav } from './content'
+import { Arrow } from './Icons'
 
 export default function Closing() {
   const year = new Date().getFullYear()

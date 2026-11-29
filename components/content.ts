@@ -1,4 +1,46 @@
-export const business = {
+export interface Phone {
+  label: string
+  href: string
+}
+
+export interface Address {
+  line1: string
+  line2: string
+  landmark: string
+}
+
+export interface Business {
+  nameBn: string
+  nameEn: string
+  tradeEn: string
+  address: Address
+  phones: Phone[]
+  email: string
+  maps: string
+}
+
+export interface NavItem {
+  label: string
+  href: string
+}
+
+export interface ServiceItem {
+  name: string
+  desc: string
+}
+
+export interface ServiceGroup {
+  id: string
+  title: string
+  titleBn: string
+  items: ServiceItem[]
+}
+
+export interface SiteStatement {
+  text: string
+}
+
+export const business: Business = {
   nameBn: 'মেঘনা এন্টারপ্রাইজ',
   nameEn: 'Meghna Enterprise',
   tradeEn: 'Glass & Aluminium Works',
@@ -15,13 +57,13 @@ export const business = {
   maps: 'https://share.google/JzMNusjKUWnApgmkW',
 }
 
-export const nav = [
+export const nav: NavItem[] = [
   { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
   { label: 'Visit', href: '#visit' },
 ]
 
-export const groups = [
+export const groups: ServiceGroup[] = [
   {
     id: 'glass',
     title: 'Glass',
@@ -70,11 +112,11 @@ export const groups = [
   },
 ]
 
-export const statement = {
+export const statement: SiteStatement = {
   text: 'Glass by the sheet or the lot. Thai aluminium, cut and assembled to the opening. Doors, partitions and decoration, *fitted* by the team that made them.',
 }
 
-export const quoteOptions = [
+export const quoteOptions: string[] = [
   'Aluminium windows',
   'Aluminium doors',
   'Aluminium shopfronts',

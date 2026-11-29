@@ -1,4 +1,6 @@
-export const metadata = {
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
   title: 'Logo preview: Meghna Enterprise',
   robots: { index: false, follow: false },
 }
@@ -17,9 +19,9 @@ const styles = `
   .lp .en { font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); margin-top: 2px; display: block; }
 `
 
-export default function LogoPreview() {
-  const sizes = [128, 64, 48, 34, 24, 16]
+const sizes = [128, 64, 48, 34, 24, 16]
 
+export default function LogoPreview() {
   return (
     <div className="lp">
       <style dangerouslySetInnerHTML={{ __html: styles }} />

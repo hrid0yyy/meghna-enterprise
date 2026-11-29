@@ -1,5 +1,5 @@
-import { business } from './content.js'
-import { Arrow } from './Icons.jsx'
+import { business } from './content'
+import { Arrow } from './Icons'
 
 export default function Hero() {
   return (
