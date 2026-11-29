@@ -30,7 +30,6 @@ Open Graph image and canonical URLs resolve correctly.
 | `components/` | One file per section plus `content.ts` (all copy and contact details) |
 | `public/img/` | Photographs, the share image, the cropped logo |
 | `public/logo.svg` | The logo redrawn as vector (waiting for sign-off) |
-| `app/logo-preview/` | Preview of the redrawn logo at every size (`/logo-preview`) |
 
 All copy and contact details live in `components/content.ts`. Change a phone number, the
 address or a service line there and it updates everywhere.
@@ -64,5 +63,5 @@ written out, addressed to the shop's Gmail. To use a form service (Formspree, Ba
 serverless route), post the fields in `components/Visit.tsx` instead of the `mailto:`.
 
 **The logo** is the vector file `public/logo.svg` (also `app/icon.svg` for the favicon),
-shown in the nav and on `/logo-preview` at every size. The cropped JPEG from the card stays
+shown in the nav. The cropped JPEG from the card stays
 in `public/img/logo.png` for reference only.
