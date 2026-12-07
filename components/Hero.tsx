@@ -37,7 +37,7 @@ export default function Hero() {
             sizes="(max-width: 1023px) 100vw, 40vw"
             width="1280"
             height="1910"
-            alt="Sheets of frosted glass standing on edge in the workshop, their cut edges catching the light"
+            alt="Sheets of frosted glass standing on edge in a glass workshop, their cut edges catching the light"
             fetchPriority="high"
             decoding="async"
           />

@@ -1,4 +1,4 @@
-import { business, nav } from './content'
+import { business, nav, photoCredits } from './content'
 import { Arrow } from './Icons'
 
 export default function Closing() {
@@ -72,12 +72,20 @@ export default function Closing() {
           </span>
           <details>
             <summary>Photographs via Wikimedia Commons</summary>
-            <p>
-              Glass sheets and a glass panel by Shixart1985 (CC BY 2.0). Mitre saw by
-              Hajjare (CC BY-SA 4.0). Partition wall by MaarsLivingWalls (CC BY-SA 3.0). Dark
-              glass facade by Mike Wilson (CC0). All from Wikimedia Commons; each file is linked
-              from its source page there.
-            </p>
+            <ul>
+              {photoCredits.map((credit) => (
+                <li key={credit.source}>
+                  <a href={credit.source} target="_blank" rel="noreferrer">
+                    {credit.subject}
+                  </a>{' '}
+                  by {credit.author},{' '}
+                  <a href={credit.licenceUrl} target="_blank" rel="noreferrer">
+                    {credit.licence}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>Resized and cropped to fit this page.</p>
           </details>
         </div>
       </div>

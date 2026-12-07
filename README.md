@@ -14,6 +14,7 @@ npm run dev       # http://localhost:3000
 npm run build     # production build
 npm start         # serve the production build
 npm run typecheck # tsc --noEmit
+npm test          # phone number check (Node 22.18 or newer)
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` at deploy time (e.g. `https://meghnaenterprise.com`) so the
@@ -38,7 +39,8 @@ address or a service line there and it updates everywhere.
 
 Real, from the shop's card: the name in Bengali and English, the address and the landmark
 (north side of Subasto Nazar Valley), the services the shop advertises, the email, and the
-two phone numbers. The map link is the shop's own share.google pin.
+second phone number (01911 449705). The main number, 01911 360991, is not on the card; it was
+confirmed separately. The map link is the shop's own share.google pin.
 
 **Photographs are stand-ins.** There are no photographs of the Shahjadpur workshop on the
 page yet; the five images are licensed Wikimedia Commons photographs of the same trade,

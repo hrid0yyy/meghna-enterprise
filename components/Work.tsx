@@ -53,6 +53,10 @@ export default function Work() {
             />
           </figure>
         </div>
+
+        <p className="work__note">
+          The photographs on this page are for illustration. They are not our own projects.
+        </p>
       </div>
     </section>
   )

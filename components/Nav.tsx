@@ -16,11 +16,18 @@ export default function Nav({ solid = false }: NavProps) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
     }
+    // The sheet and its toggle belong to the narrow layout; close if the screen widens.
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => {
+      if (wide.matches) setOpen(false)
+    }
     document.addEventListener('keydown', onKey)
+    wide.addEventListener('change', onWide)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
       document.body.style.overflow = prev
     }
   }, [open])
@@ -29,7 +36,7 @@ export default function Nav({ solid = false }: NavProps) {
     <>
       <header className="nav">
         <div className="wrap nav__in">
-          <a className="logo" href="#top" aria-label={`${business.nameEn}, glass and aluminium works, back to top`}>
+          <a className="logo" href="#top" onClick={() => setOpen(false)} aria-label={`${business.nameEn}, glass and aluminium works, back to top`}>
             <img className="logo__mark" src="/logo.svg" alt="" width="36" height="36" />
             <span>
               <span className="logo__bn" lang="bn">
@@ -51,7 +58,7 @@ export default function Nav({ solid = false }: NavProps) {
           </nav>
 
           <div className="nav__actions">
-            <a className="btn btn--primary" href="#visit">
+            <a className="btn btn--primary" href="#visit" onClick={() => setOpen(false)}>
               Request a quote
             </a>
             <button

@@ -116,6 +116,53 @@ export const statement: SiteStatement = {
   text: 'Glass by the sheet or the lot. Thai aluminium, cut and assembled to the opening. Doors, partitions and decoration, *fitted* by the team that made them.',
 }
 
+export interface PhotoCredit {
+  subject: string
+  author: string
+  source: string
+  licence: string
+  licenceUrl: string
+}
+
+const ccBy2 = { licence: 'CC BY 2.0', licenceUrl: 'https://creativecommons.org/licenses/by/2.0' }
+
+// Mirrors assets/img/credits.json for the photographs the page uses.
+export const photoCredits: PhotoCredit[] = [
+  {
+    subject: 'Glass sheets',
+    author: 'Shixart1985',
+    source: 'https://commons.wikimedia.org/wiki/File:Glass_sheets_are_cut_and_processed_in_a_workshop_during_midday_hours_for_various_construction_projects.jpg',
+    ...ccBy2,
+  },
+  {
+    subject: 'Mitre saw',
+    author: 'Hajjare',
+    source: 'https://commons.wikimedia.org/wiki/File:Glazier_cutting_and_installing_glass_in_Northern_Nigeria_(12).jpg',
+    licence: 'CC BY-SA 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  },
+  {
+    subject: 'Glass panel being installed',
+    author: 'Shixart1985',
+    source: 'https://commons.wikimedia.org/wiki/File:Worker_installs_a_glass_panel_in_a_warehouse.jpg',
+    ...ccBy2,
+  },
+  {
+    subject: 'Partition wall',
+    author: 'MaarsLivingWalls',
+    source: 'https://commons.wikimedia.org/wiki/File:Glass_Partition_Wall.jpg',
+    licence: 'CC BY-SA 3.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
+  },
+  {
+    subject: 'Dark glass facade',
+    author: 'Mike Wilson',
+    source: 'https://commons.wikimedia.org/wiki/File:Dark_glass_facade_(Unsplash).jpg',
+    licence: 'CC0',
+    licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+]
+
 export const quoteOptions: string[] = [
   'Aluminium windows',
   'Aluminium doors',

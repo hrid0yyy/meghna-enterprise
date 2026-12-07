@@ -211,6 +211,12 @@ h3 {
     color 180ms ease;
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+  pointer-events: none;
+}
+
 .btn--primary {
   background: var(--accent);
   color: var(--accent-ink);
@@ -466,7 +472,7 @@ h3 {
 
 .section {
   position: relative;
-  min-height: calc(var(--h, 1) * 100svh);
+  min-height: 100svh;
   padding-top: var(--padt);
   padding-bottom: calc(var(--padb) + var(--bar));
   display: flex;
@@ -536,7 +542,7 @@ h3 {
   justify-content: space-between;
   gap: var(--s-7);
   padding-top: 2px;
-  height: calc(100svh - var(--nav) - 48px - 64px);
+  min-height: calc(100svh - var(--nav) - 48px - 64px);
 }
 
 .hero__foot {
@@ -601,8 +607,11 @@ h3 {
 }
 
 /* hero entrance */
-.hero__line {
+.hero h1 .hero__line {
   display: block;
+}
+
+.hero__line {
   opacity: 0;
   transform: translateY(16px);
   animation: hero-rise 760ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
@@ -752,6 +761,12 @@ h3 {
 
 .work__head {
   margin-bottom: var(--s-5);
+}
+
+.work__note {
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  color: var(--muted-inv);
 }
 
 .trio {
@@ -1031,6 +1046,31 @@ h3 {
   color: var(--muted);
 }
 
+.form__fallback {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: var(--r-md);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.form__fallback a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form__draft {
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
 /* ==========================================================================
    Close + footer
    ========================================================================== */
@@ -1182,7 +1222,8 @@ h3 {
   text-underline-offset: 3px;
 }
 
-.legal details p {
+.legal details p,
+.legal details ul {
   margin-top: 8px;
   max-width: 70ch;
 }
@@ -1242,7 +1283,7 @@ h3 {
 
   .hero__text {
     grid-column: 1 / -1;
-    height: auto;
+    min-height: 0;
     gap: var(--s-5);
   }
 
@@ -1328,7 +1369,7 @@ h3 {
   }
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 700px) {
   .hero__in {
     height: calc(100svh - var(--nav) - 88px);
     grid-template-rows: auto minmax(0, 1fr);
@@ -1370,12 +1411,6 @@ h3 {
     --t-lead: 18px;
     --t-statement: 31px;
     --bar: calc(64px + env(safe-area-inset-bottom));
-  }
-
-  #services,
-  #work,
-  #visit {
-    --h: 2;
   }
 
   .logo__en {
@@ -1541,7 +1576,8 @@ h3 {
   }
 
   .section {
-    min-height: calc(var(--h, 1) * 100svh);
+    min-height: 0;
+    padding-bottom: var(--padb);
   }
 }
 
